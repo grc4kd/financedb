@@ -1,0 +1,35 @@
+[project]
+name = "powerbiclone"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "black[jupyter]>=26.3.1",
+    "jupyterlab>=4.5.6",
+    "matplotlib>=3.10.8",
+    "mssql-python>=1.4.0",
+    "mypy>=1.20.0",
+    "pandas>=3.0.1",
+    "pandas-stubs>=3.0.0.260204",
+    "psycopg2-binary>=2.9.11",
+    "pyodbc>=5.3.0",
+    "pytest>=9.0.2",
+    "python-dotenv>=1.2.2",
+    "ruff>=0.15.8",
+    "seaborn>=0.13.2",
+    "sphinx-sqlalchemy>=0.3.0",
+    "sqlalchemy>=2.0.48",
+    "types-setuptools>=82.0.0.20260210",
+]
+
+[dependency-groups]
+dev = [
+    "black>=26.3.1",
+    "mypy>=1.20.0",
+    "pandas-stubs>=3.0.0.260204",
+    "pytest>=9.0.2",
+    "ruff>=0.15.8",
+    "types-requests>=2.33.0.20260327",
+    "types-setuptools>=82.0.0.20260210",
+]

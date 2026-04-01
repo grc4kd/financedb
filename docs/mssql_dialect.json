@@ -1,0 +1,444 @@
+{
+  "title": "Microsoft SQL Server Dialect",
+  "sections": [
+    {
+      "title": "Microsoft SQL Server",
+      "url": "#module-sqlalchemy.dialects.mssql.base",
+      "subsections": [
+        {
+          "title": "Support for the Microsoft SQL Server database.",
+          "url": "#dialect-mssql",
+          "subsections": []
+        },
+        {
+          "title": "External Dialects",
+          "url": "#external-dialects",
+          "subsections": []
+        },
+        {
+          "title": "Auto Increment Behavior / IDENTITY Columns",
+          "url": "#auto-increment-behavior-identity-columns",
+          "subsections": [
+            {
+              "title": "Controlling “Start” and “Increment”",
+              "url": "#controlling-start-and-increment",
+              "subsections": []
+            },
+            {
+              "title": "Using IDENTITY with Non-Integer numeric types",
+              "url": "#using-identity-with-non-integer-numeric-types",
+              "subsections": []
+            },
+            {
+              "title": "INSERT behavior",
+              "url": "#insert-behavior",
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "SEQUENCE support",
+          "url": "#sequence-support",
+          "subsections": []
+        },
+        {
+          "title": "MAX on VARCHAR / NVARCHAR",
+          "url": "#max-on-varchar-nvarchar",
+          "subsections": []
+        },
+        {
+          "title": "Collation Support",
+          "url": "#collation-support",
+          "subsections": []
+        },
+        {
+          "title": "LIMIT/OFFSET Support",
+          "url": "#limit-offset-support",
+          "subsections": []
+        },
+        {
+          "title": "DDL Comment Support",
+          "url": "#ddl-comment-support",
+          "subsections": []
+        },
+        {
+          "title": "Transaction Isolation Level",
+          "url": "#transaction-isolation-level",
+          "subsections": []
+        },
+        {
+          "title": "Temporary Table / Resource Reset for Connection Pooling",
+          "url": "#temporary-table-resource-reset-for-connection-pooling",
+          "subsections": []
+        },
+        {
+          "title": "Nullability",
+          "url": "#nullability",
+          "subsections": []
+        },
+        {
+          "title": "Date / Time Handling",
+          "url": "#date-time-handling",
+          "subsections": []
+        },
+        {
+          "title": "Large Text/Binary Type Deprecation",
+          "url": "#large-text-binary-type-deprecation",
+          "subsections": []
+        },
+        {
+          "title": "Multipart Schema Names",
+          "url": "#multipart-schema-names",
+          "subsections": []
+        },
+        {
+          "title": "Legacy Schema Mode",
+          "url": "#legacy-schema-mode",
+          "subsections": []
+        },
+        {
+          "title": "Clustered Index Support",
+          "url": "#clustered-index-support",
+          "subsections": []
+        },
+        {
+          "title": "Columnstore Index Support",
+          "url": "#columnstore-index-support",
+          "subsections": []
+        },
+        {
+          "title": "MSSQL-Specific Index Options",
+          "url": "#mssql-specific-index-options",
+          "subsections": [
+            {
+              "title": "INCLUDE",
+              "url": "#include",
+              "subsections": []
+            },
+            {
+              "title": "Filtered Indexes",
+              "url": "#filtered-indexes",
+              "subsections": []
+            },
+            {
+              "title": "Index ordering",
+              "url": "#index-ordering",
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "Compatibility Levels",
+          "url": "#compatibility-levels",
+          "subsections": []
+        },
+        {
+          "title": "Triggers",
+          "url": "#triggers",
+          "subsections": []
+        },
+        {
+          "title": "Rowcount Support / ORM Versioning",
+          "url": "#rowcount-support-orm-versioning",
+          "subsections": []
+        },
+        {
+          "title": "Enabling Snapshot Isolation",
+          "url": "#enabling-snapshot-isolation",
+          "subsections": []
+        },
+        {
+          "title": "SQL Server SQL Constructs",
+          "url": "#sql-server-sql-constructs",
+          "subsections": [
+            {
+              "title": "try_cast()",
+              "url": "#sqlalchemy.dialects.mssql.try_cast",
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "SQL Server Data Types",
+          "url": "#sql-server-data-types",
+          "subsections": [
+            {
+              "title": "BIT",
+              "url": "#sqlalchemy.dialects.mssql.BIT",
+              "subsections": [
+                {
+                  "title": "BIT.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.BIT.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "DATETIME2",
+              "url": "#sqlalchemy.dialects.mssql.DATETIME2",
+              "subsections": []
+            },
+            {
+              "title": "DATETIMEOFFSET",
+              "url": "#sqlalchemy.dialects.mssql.DATETIMEOFFSET",
+              "subsections": []
+            },
+            {
+              "title": "DOUBLE_PRECISION",
+              "url": "#sqlalchemy.dialects.mssql.DOUBLE_PRECISION",
+              "subsections": []
+            },
+            {
+              "title": "IMAGE",
+              "url": "#sqlalchemy.dialects.mssql.IMAGE",
+              "subsections": [
+                {
+                  "title": "IMAGE.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.IMAGE.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "JSON",
+              "url": "#sqlalchemy.dialects.mssql.JSON",
+              "subsections": [
+                {
+                  "title": "JSON.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.JSON.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "MONEY",
+              "url": "#sqlalchemy.dialects.mssql.MONEY",
+              "subsections": []
+            },
+            {
+              "title": "NTEXT",
+              "url": "#sqlalchemy.dialects.mssql.NTEXT",
+              "subsections": [
+                {
+                  "title": "NTEXT.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.NTEXT.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "REAL",
+              "url": "#sqlalchemy.dialects.mssql.REAL",
+              "subsections": []
+            },
+            {
+              "title": "ROWVERSION",
+              "url": "#sqlalchemy.dialects.mssql.ROWVERSION",
+              "subsections": [
+                {
+                  "title": "ROWVERSION.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.ROWVERSION.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "SMALLDATETIME",
+              "url": "#sqlalchemy.dialects.mssql.SMALLDATETIME",
+              "subsections": [
+                {
+                  "title": "SMALLDATETIME.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.SMALLDATETIME.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "SMALLMONEY",
+              "url": "#sqlalchemy.dialects.mssql.SMALLMONEY",
+              "subsections": []
+            },
+            {
+              "title": "SQL_VARIANT",
+              "url": "#sqlalchemy.dialects.mssql.SQL_VARIANT",
+              "subsections": []
+            },
+            {
+              "title": "TIME",
+              "url": "#sqlalchemy.dialects.mssql.TIME",
+              "subsections": []
+            },
+            {
+              "title": "TIMESTAMP",
+              "url": "#sqlalchemy.dialects.mssql.TIMESTAMP",
+              "subsections": [
+                {
+                  "title": "TIMESTAMP.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.TIMESTAMP.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "TINYINT",
+              "url": "#sqlalchemy.dialects.mssql.TINYINT",
+              "subsections": []
+            },
+            {
+              "title": "UNIQUEIDENTIFIER",
+              "url": "#sqlalchemy.dialects.mssql.UNIQUEIDENTIFIER",
+              "subsections": [
+                {
+                  "title": "UNIQUEIDENTIFIER.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.UNIQUEIDENTIFIER.__init__",
+                  "subsections": []
+                }
+              ]
+            },
+            {
+              "title": "XML",
+              "url": "#sqlalchemy.dialects.mssql.XML",
+              "subsections": [
+                {
+                  "title": "XML.__init__()",
+                  "url": "#sqlalchemy.dialects.mssql.XML.__init__",
+                  "subsections": []
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "PyODBC",
+      "url": "#module-sqlalchemy.dialects.mssql.pyodbc",
+      "subsections": [
+        {
+          "title": "DBAPI",
+          "url": "#dialect-mssql-pyodbc-url",
+          "subsections": []
+        },
+        {
+          "title": "Connecting",
+          "url": "#dialect-mssql-pyodbc-connect",
+          "subsections": []
+        },
+        {
+          "title": "Connecting to PyODBC",
+          "url": "#connecting-to-pyodbc",
+          "subsections": [
+            {
+              "title": "DSN Connections",
+              "url": "#dsn-connections",
+              "subsections": []
+            },
+            {
+              "title": "Hostname Connections",
+              "url": "#hostname-connections",
+              "subsections": []
+            },
+            {
+              "title": "Pass through exact Pyodbc string",
+              "url": "#pass-through-exact-pyodbc-string",
+              "subsections": []
+            },
+            {
+              "title": "Connecting to databases with access tokens",
+              "url": "#connecting-to-databases-with-access-tokens",
+              "subsections": []
+            },
+            {
+              "title": "Avoiding transaction-related exceptions on Azure Synapse Analytics",
+              "url": "#avoiding-transaction-related-exceptions-on-azure-synapse-analytics",
+              "subsections": []
+            },
+            {
+              "title": "Enable autocommit for Azure SQL Data Warehouse (DW) connections",
+              "url": "#enable-autocommit-for-azure-sql-data-warehouse-dw-connections",
+              "subsections": []
+            },
+            {
+              "title": "Avoiding sending large string parameters as TEXT/NTEXT",
+              "url": "#avoiding-sending-large-string-parameters-as-text-ntext",
+              "subsections": []
+            }
+          ]
+        },
+        {
+          "title": "Pyodbc Pooling / connection close behavior",
+          "url": "#pyodbc-pooling-connection-close-behavior",
+          "subsections": []
+        },
+        {
+          "title": "Driver / Unicode Support",
+          "url": "#driver-unicode-support",
+          "subsections": []
+        },
+        {
+          "title": "Rowcount Support",
+          "url": "#rowcount-support",
+          "subsections": []
+        },
+        {
+          "title": "Fast Executemany Mode",
+          "url": "#fast-executemany-mode",
+          "subsections": []
+        },
+        {
+          "title": "Setinputsizes Support",
+          "url": "#setinputsizes-support",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "mssql-python",
+      "url": "#module-sqlalchemy.dialects.mssql.mssqlpython",
+      "subsections": [
+        {
+          "title": "DBAPI",
+          "url": "#dialect-mssql-mssqlpython-url",
+          "subsections": []
+        },
+        {
+          "title": "Connecting",
+          "url": "#dialect-mssql-mssqlpython-connect",
+          "subsections": []
+        },
+        {
+          "title": "Connection Strings",
+          "url": "#connection-strings",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "pymssql",
+      "url": "#module-sqlalchemy.dialects.mssql.pymssql",
+      "subsections": [
+        {
+          "title": "Connecting",
+          "url": "#dialect-mssql-pymssql-connect",
+          "subsections": []
+        }
+      ]
+    },
+    {
+      "title": "aioodbc",
+      "url": "#module-sqlalchemy.dialects.mssql.aioodbc",
+      "subsections": [
+        {
+          "title": "DBAPI",
+          "url": "#dialect-mssql-aioodbc-url",
+          "subsections": []
+        },
+        {
+          "title": "Connecting",
+          "url": "#dialect-mssql-aioodbc-connect",
+          "subsections": []
+        }
+      ]
+    }
+  ]
+}
