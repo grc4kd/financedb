@@ -4,11 +4,11 @@ This document provides instructions for using the powerbiclone application, incl
 ## Database Models
 The powerbiclone application uses SQLAlchemy ORM models to represent financial data. The main models are:
 
-Account - Represents financial accounts with identifiers, names, types, and status
-Invoice - Represents invoice header information and links to accounts
-InvoiceDetail - Represents line item details for invoices
-Payment - Represents payment header information and links to accounts
-PaymentDetail - Represents how payments are applied to invoices
+1. Account - Represents financial accounts with identifiers, names, types, and status
+1. Invoice - Represents invoice header information and links to accounts
+1. InvoiceDetail - Represents line item details for invoices
+1. Payment - Represents payment header information and links to accounts
+1. PaymentDetail - Represents how payments are applied to invoices
 
 Each model follows consistent naming conventions: 
  - Table names use lowercase singular form (e.g., “account”, “invoice”)
@@ -19,21 +19,21 @@ Each model follows consistent naming conventions:
 
 The application supports both PostgreSQL and MSSQL database connections. Database connection parameters are configured through environment variables:
 
-DB_USER - Database username
-DB_PASSWORD - Database password
-DB_HOST - Database host (default: localhost)
-DB_PORT - Database port (default: 1433 for MSSQL)
-DB_NAME - Database name (default: financedb)
-DB_TYPE - Database type (default: mssql)
+1. DB_USER - Database username
+1. DB_PASSWORD - Database password
+1. DB_HOST - Database host (default: localhost)
+1. DB_PORT - Database port (default: 1433 for MSSQL)
+1. DB_NAME - Database name (default: financedb)
+1. DB_TYPE - Database type (default: mssql)
 
 To connect to the database, use the `database_config.get_database_url()` function which returns a properly formatted SQLAlchemy URL.
 
 ## Data Loading Scripts
 The application includes data loading scripts for seeding and processing data:
 
-seed_database.py - Seeds the database with sample financial data
-load_records.py - Loads records from external sources
-export_database.py - Exports database contents to CSV format
+- seed_database.py - Seeds the database with sample financial data
+- load_records.py - Loads records from external sources
+- export_database.py - Exports database contents to CSV format
 
 ## Example Usage
 Basic usage for loading sample data:
@@ -59,17 +59,18 @@ with engine.connect() as conn:
 ## For the shell prototype project in [`sql/`](sql/):
 
 This project contains the schema and data for a mock database.
+
 The database represents a front-of-house/back-of-house processing system:
-  * Transactional Fact Tables: `invoice`: Invoice Processing, `payment`: Payment Processing
-  * Reconciliation: Relations in snowflake schema with Invoices and Payments at the center.
-    * Invoice and Payment Detail records are deleted on cascade when parent record is deleted.
-    * Line items can be soft deleted by updating a `invoice_detail.deleted` or `payment_detail.deleted` field with a value of 'Y' or 'N', assuming a simple char datatype.
+  - Transactional Fact Tables: `invoice`: Invoice Processing, `payment`: Payment Processing
+  - Reconciliation: Relations in snowflake schema with Invoices and Payments at the center.
+    - Invoice and Payment Detail records are deleted on cascade when parent record is deleted.
+    - Line items can be soft deleted by updating a `invoice_detail.deleted` or `payment_detail.deleted` field with a value of 'Y' or 'N', assuming a simple char datatype.
 
 ## Setup and Configuration
 
-* **database_name:** Name of the database to connect to (defaults to 'powerbi')
-* **connection_string:** Custom connection string for psql (optional)
-  * **Format:** 'postgresql://user:password@host:port/database'
+- **database_name:** Name of the database to connect to (defaults to 'powerbi')
+- **connection_string:** Custom connection string for psql (optional)
+  - **Format:** 'postgresql://user:password@host:port/database'
   If not provided, environment variables will be used
 
 To connect to a Postgresql database and load from environment (shell variables):
