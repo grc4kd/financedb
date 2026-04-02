@@ -5,10 +5,12 @@ This document provides instructions for using the powerbiclone application, incl
 The powerbiclone application uses SQLAlchemy ORM models to represent financial data. The main models are:
 
 1. Account - Represents financial accounts with identifiers, names, types, and status
-1. Invoice - Represents invoice header information and links to accounts
-1. InvoiceDetail - Represents line item details for invoices
-1. Payment - Represents payment header information and links to accounts
-1. PaymentDetail - Represents how payments are applied to invoices
+2. Invoice - Represents invoice header information and links to accounts
+3. InvoiceDetail - Represents line item details for invoices
+4. Payment - Represents payment header information and links to accounts
+5. PaymentDetail - Represents how payments are applied to invoices
+6. PurchaseOrder - Represents purchase order header information and links to vendors
+7. PurchaseOrderDetail - Represents line item details for purchase orders
 
 Each model follows consistent naming conventions: 
  - Table names use lowercase singular form (e.g., “account”, “invoice”)
@@ -33,7 +35,6 @@ The application includes data loading scripts for seeding and processing data:
 
 - seed_database.py - Seeds the database with sample financial data
 - load_records.py - Loads records from external sources
-- export_database.py - Exports database contents to CSV format
 
 ## Example Usage
 Basic usage for loading sample data:
