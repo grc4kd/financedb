@@ -17,6 +17,7 @@ from models.AccountKey import AccountKey
 from models.AccountObject import AccountObject
 from models.Invoice import Invoice, InvoiceDetail
 from models.Payment import Payment, PaymentDetail
+from models.PurchaseOrder import PurchaseOrder, PurchaseOrderDetail
 from models.base import Base
 
 # Configure logging
@@ -54,6 +55,8 @@ def clear_existing_data(session: Session):
     session.execute(text("DELETE FROM invoicedetails"))
     session.execute(text("DELETE FROM payment"))
     session.execute(text("DELETE FROM invoice"))
+    session.execute(text("DELETE FROM purchaseorderdetails"))
+    session.execute(text("DELETE FROM purchaseorder"))
     session.execute(text("DELETE FROM account"))
     session.execute(text("DELETE FROM accountkey"))
     session.execute(text("DELETE FROM accountobject"))
@@ -188,6 +191,40 @@ def insert_seed_data(session, seed_data):
         # Commit all data
         session.commit()
         logger.info("Seed data insertion completed")
+
+        # Insert purchase order records
+        logger.info("Inserting purchase order records...")
+        purchase_orders = rows_to_dicts(seed_data.get("purchaseorder"))
+        if purchase_orders:
+            for po in purchase_orders:
+                # Remove po_id from the data if it exists to avoid primary key conflicts
+                po_data = po.copy()
+                po_data.pop("po_id", None)
+                purchase_order = PurchaseOrder(**po_data)
+                session.add(purchase_order)
+                logger.info(
+                    f"Added purchase order record with ID: {purchase_order.po_id}"
+                )
+
+            # Commit purchase orders to get their IDs
+            session.commit()
+            logger.info("Purchase order records committed successfully")
+
+            # Insert purchase order details
+            logger.info("Inserting purchase order detail records...")
+            purchase_order_details = rows_to_dicts(
+                seed_data.get("purchaseorderdetails")
+            )
+            if purchase_order_details:
+                for detail in purchase_order_details:
+                    purchase_order_detail = PurchaseOrderDetail(**detail)
+                    session.add(purchase_order_detail)
+                    logger.info(
+                        f"Added purchase order detail record with ID: {purchase_order_detail.detail_id}"
+                    )
+
+                session.commit()
+                logger.info("Purchase order detail records committed successfully")
     except Exception as e:
         logger.error(f"Failed to insert seed data: {e}")
         session.rollback()
@@ -291,6 +328,71 @@ def generate_payments(session):
         raise
 
 
+def generate_purchase_orders(session):
+    try:
+        logger.info("Starting to generate purchase orders...")
+        # Get vendors (accounts with type 'Vendor')
+        vendors = session.query(Account).filter_by(account_type="Vendor").all()
+        if not vendors:
+            logger.warning(
+                "No vendor accounts found. Skipping purchase order generation."
+            )
+            return
+        # Generate purchase orders for each vendor
+        for vendor in vendors:
+            # Create 3-8 purchase orders per vendor
+            num_pos = 3 + (vendor.account_id % 6)  # 3-8 orders per vendor
+            for i in range(num_pos):
+                # Generate a random PO date within the last year
+                po_date = datetime.now(timezone.utc) - timedelta(days=i * 45)
+                recurrence_end = po_date + timedelta(days=365)
+                # Create purchase order
+                purchase_order = PurchaseOrder(
+                    po_number=f"PO-{vendor.account_id:03d}-{i + 1:03d}",
+                    po_date=po_date.date(),
+                    vendor_id=vendor.account_id,
+                    accounting_key_1=f"PRP-{100 + vendor.account_id}",
+                    accounting_key_2=f"{5000 + (i % 1000)}",
+                    accounting_key_3=f"LEASE-{100 + vendor.account_id}",
+                    expense_category="Property_Management",
+                    status="Open",
+                    is_recurring=1 if i % 3 == 0 else 0,
+                    recurrence_end_date=recurrence_end.date() if i % 3 == 0 else None,
+                )
+                session.add(purchase_order)
+                session.flush()  # Get the po_id before creating details
+                # Create 2-5 purchase order details for this PO
+                num_lines = 2 + (i % 4)  # 2-5 lines per PO
+                for line_num in range(num_lines):
+                    # Create realistic line items
+                    quantity = 1.0 + (line_num % 10)  # 1-10 units
+                    unit_cost = 500.00 + (line_num * 100.00)  # $500-$1400 per unit
+                    start_date = po_date + timedelta(days=30 * line_num)
+                    end_date = start_date + timedelta(days=365)
+
+                    # Calculate total_cost as quantity * unit_cost
+                    total_cost = quantity * unit_cost
+
+                    detail = PurchaseOrderDetail(
+                        po_id=purchase_order.po_id,
+                        line_number=line_num + 1,
+                        description=f"Service {line_num + 1} for {vendor.account_name}",
+                        quantity=quantity,
+                        unit_cost=unit_cost,
+                        total_cost=total_cost,
+                        account_start_date=start_date.date(),
+                        account_end_date=end_date.date(),
+                        is_credit_memo=0,
+                    )
+                    session.add(detail)
+        session.commit()
+        logger.info("Purchase orders generated successfully")
+    except Exception as e:
+        logger.error(f"Failed to generate purchase orders: {e}")
+        session.rollback()
+        raise
+
+
 def main():
     logger.info("Creating database engine...")
     engine = create_db_engine()
@@ -325,6 +427,14 @@ def main():
         generate_payments(session)
 
         logger.info("Database seeding completed successfully")
+
+        # Generate payments
+        logger.info("Generating payments...")
+        generate_payments(session)
+
+        # Generate purchase orders
+        logger.info("Generating purchase orders...")
+        generate_purchase_orders(session)
     except Exception as e:
         logger.error(f"Database seeding failed: {e}")
         session.rollback()

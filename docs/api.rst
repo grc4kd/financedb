@@ -12,6 +12,7 @@ Models
    models/account
    models/invoice
    models/payment
+   models/purchaseorder
 
 Database Configuration
 ----------------------

@@ -1548,5 +1548,61 @@
         "2026-03-25T03:40:44.126623+00:00"
       ]
     ]
+  },
+  "purchaseorder": {
+    "columns": [
+      "po_id",
+      "po_number",
+      "po_date",
+      "vendor_id",
+      "accounting_key_1",
+      "accounting_key_2",
+      "accounting_key_3",
+      "expense_category",
+      "status",
+      "is_recurring",
+      "recurrence_end_date"
+    ],
+    "rows": [
+      [
+        1,
+        "PO-2024-001",
+        "2024-06-25",
+        101,
+        "PRP-101",
+        "6300",
+        "LEASE-77",
+        "Property_Management",
+        "Open",
+        1,
+        "2025-06-30"
+      ]
+    ]
+  },
+  "purchaseorderdetail": {
+    "columns": [
+      "pod_id",
+      "po_id",
+      "line_number",
+      "description",
+      "quantity",
+      "unit_cost",
+      "account_start_date",
+      "account_end_date",
+      "is_credit_memo"
+    ],
+    "rows": [
+      [
+        1,
+        1,
+        1,
+        "Monthly Property Management Fee (Jul 2024 - Jun 2025)",
+        12.0000,
+        2500.000000,
+        "2024-07-01",
+        "2025-06-30",
+        0
+      ]
+    ]
   }
 }

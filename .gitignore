@@ -1,1 +1,26 @@
+# exclude checkpoints from working inside of jupyter-lab ipynb notebooks
+**/.ipynb_checkpoints/
 .aider*
+
+# ignore local python cache
+__pycache__/
+
+# ignore report output directories
+reports/output/
+output/
+
+# ignore code coverage database
+.coverage
+
+# IDEA IntelliJ / PyCharm project settings folder
+.idea/
+
+# Ignore egg info python build directory for dev
+powerbiclone/
+*.egg-info/
+
+# Ignore the Finance Dashboard report (stable, but data can change on run/re-run)
+reports/Finance-Dashboard.ipynb
+
+# Ignore docs build folder for development docs
+docs/_build/
